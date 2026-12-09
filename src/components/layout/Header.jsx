@@ -5,8 +5,7 @@ import Button from "../common/Button";
 const navItems = [
   { label: "About", to: "/#about" },
   { label: "Projects", to: "/projects" },
-  { label: "Resume", to: "/resume" },
-  { label: "Contact", to: "/resume" },
+  { label: "Contact", to: "/contact" },
 ];
 
 function Header() {
@@ -39,7 +38,7 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button to="/resume" variant="primary" className="hire-me-wave hidden shrink-0 px-5 py-2 text-white hover:text-white md:inline-flex">
+          <Button to="/contact" variant="primary" className="hire-me-wave hidden shrink-0 px-5 py-2 text-white hover:text-white md:inline-flex">
             <span className="relative z-10 text-white">Hire Me</span>
           </Button>
 

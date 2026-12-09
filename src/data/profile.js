@@ -1,6 +1,6 @@
 export const profile = {
   name: "Mbimunyui Emmanuel",
-  credentials: "RN, MSIT",
+  credentials: "MSIT, RN, CAHIMS",
   title: "DevOps Engineer | Site Reliability Engineer | Health IT | FHIR Interoperability | EHR Integration Specialist",
   location: "Oklahoma City, Oklahoma",
   summary:

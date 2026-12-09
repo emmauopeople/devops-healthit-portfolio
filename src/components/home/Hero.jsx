@@ -1,6 +1,6 @@
 import Button from "../common/Button";
 
-const credibilityBadges = ["RN background", "MSIT", "CKA", "Kubernetes", "Health IT / FHIR"];
+const credibilityBadges = ["RN background", "MSIT", "CAHIMS", "Kubernetes", "Health IT / FHIR"];
 
 function Hero() {
   return (
@@ -37,8 +37,8 @@ function Hero() {
             <Button to="/projects" variant="primary" className="px-6 py-3 text-white hover:text-white">
               View Featured Projects
             </Button>
-            <Button to="/resume" variant="secondary" className="px-6 py-3">
-              Download Resume
+            <Button to="/contact" variant="secondary" className="px-6 py-3">
+              Contact Me
             </Button>
           </div>
 

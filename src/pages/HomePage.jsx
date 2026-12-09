@@ -9,7 +9,6 @@ const educationItems = [
   "Associate Degree in Nursing Science - Oklahoma State University",
   "Practical Nursing - Francis Tuttle Technology Center",
   "Bachelor's Degree in Education and Computer Science - University of Bamenda",
-  "Certified Kubernetes Administrator (CKA)",
 ];
 
 const featuredProjects = [
@@ -55,7 +54,7 @@ const featuredProjects = [
 
 const quickLinks = [
   { label: "Projects", href: "/projects", internal: true },
-  { label: "Resume", href: "/resume", internal: true },
+  { label: "Contact", href: "/contact", internal: true },
   { label: "One Community", href: "https://servicecam.org" },
   {
     label: "One Community Admin",
