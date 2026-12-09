@@ -26,11 +26,11 @@ function Hero() {
           </h1>
 
           <p className="mt-5 max-w-3xl text-xl font-black leading-8 text-sky-800 sm:text-2xl">
-            Clinical Workflows · EHR Integration · HL7 FHIR
+            Clinical Informatics and Healthcare Software Development
           </p>
 
           <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-700 sm:text-xl">
-            I draw on my nursing and software development experience to design tools that help care teams track screening results, manage referrals, and follow up over time.
+            I’m a registered nurse with a master’s degree in information technology and a CAHIMS certification. My work spans clinical application analysis, health IT, healthcare software development, and DevOps. I use my clinical experience to understand what care teams need and my technical skills to design, deploy, and support the systems they rely on.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
