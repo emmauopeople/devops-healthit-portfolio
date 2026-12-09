@@ -100,7 +100,7 @@ function FeaturedProjectsSection() {
   return (
     <section className="py-16 sm:py-20">
       <Container>
-        <div className="mb-10 max-w-4xl">
+        <div className="mx-auto mb-10 max-w-4xl text-center">
           <p className="text-sm font-black uppercase tracking-[0.35em] text-sky-700">Featured Projects</p>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
             Clinical Informatics and Technology Projects
