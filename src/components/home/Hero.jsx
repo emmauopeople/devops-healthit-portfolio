@@ -26,11 +26,11 @@ function Hero() {
           </h1>
 
           <p className="mt-5 max-w-3xl text-xl font-black leading-8 text-sky-800 sm:text-2xl">
-            DevOps Engineer | Site Reliability Engineer | Health IT Systems
+            Clinical Workflows · EHR Integration · HL7 FHIR
           </p>
 
           <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-700 sm:text-xl">
-            Building reliable cloud, Kubernetes, monitoring, and healthcare technology platforms that connect infrastructure engineering with real clinical workflow experience.
+            I draw on my nursing and software development experience to design tools that help care teams track screening results, manage referrals, and follow up over time.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
