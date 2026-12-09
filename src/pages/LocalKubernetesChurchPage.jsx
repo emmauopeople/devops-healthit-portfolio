@@ -170,7 +170,7 @@ function LocalKubernetesChurchPage() {
               <section className="mt-8 rounded-[2rem] border border-amber-200 bg-amber-50 p-7 shadow-xl shadow-amber-100/60 sm:p-9">
                 <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-700">Note</p>
                 <p className="mt-4 max-w-5xl text-base leading-8 text-slate-800">
-                  Screenshots show nodes ready, namespaces active, pods running, Argo CD Synced/Healthy, GitHub Actions success, ECR repositories, Grafana metrics, and OpenSearch logs. This demonstrates practical Kubernetes, CI/CD, GitOps, observability, logging, cloud registry, and troubleshooting skills.
+                  Verification covered node and workload readiness, Argo CD sync and health, CI/CD, image publishing, metrics, and logs. This demonstrates practical Kubernetes, CI/CD, GitOps, observability, logging, cloud registry, and troubleshooting skills.
                 </p>
               </section>
 
@@ -199,10 +199,6 @@ function LocalKubernetesChurchPage() {
                       "After successful image builds, the workflow updates the platform GitOps values file in k8s-microservice-cms.",
                     ]}
                   />
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                    <ImageCard src="03-github-actions-workflow-success.png" title="GitHub Actions workflow success and image summary" />
-                    <ImageCard src="04-ecr-private-repositories.png" title="Amazon ECR private repositories for application images" />
-                  </div>
                   <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5">
                     <h3 className="text-lg font-black text-slate-950">Pipeline result</h3>
                     <BulletList items={["Four images built and pushed successfully.", "GitOps update job completed successfully.", "New tag committed to values-image-tags.yaml."]} />
@@ -213,11 +209,6 @@ function LocalKubernetesChurchPage() {
                   <p className="mt-5 text-base leading-8 text-slate-700">
                     The platform repository is the deployment source of truth. Argo CD watches the Helm chart and values files, then reconciles the local Kubernetes cluster to match Git. The local application is tracked as church-app-local and deploys into the church-prod namespace.
                   </p>
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                    <ImageCard src="05-argocd-synced-healthy-cli.png" title="GitOps evidence" caption="kubectl reports church-app-local as Synced and Healthy." />
-                    <ImageCard src="06-values-image-tags.png" title="Image tag state" caption="values-image-tags.yaml updated by GitHub Actions." />
-                    <ImageCard src="07-argocd-ui-synced-healthy.png" title="Argo CD UI" caption="Argo CD UI showing church-app-local as Healthy and Synced." full />
-                  </div>
                 </Section>
 
                 <Section eyebrow="Kubernetes Runtime" title="Local Kubernetes Runtime">
@@ -229,23 +220,12 @@ function LocalKubernetesChurchPage() {
                       "Services are exposed internally as ClusterIP services and accessed locally by port-forward during testing.",
                     ]}
                   />
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                    <ImageCard src="08-kubernetes-nodes-ready.png" title="Local Kubernetes nodes ready" />
-                    <ImageCard src="09-kubernetes-namespaces-active.png" title="Namespaces including argocd, church-prod, monitoring, and logging" />
-                    <ImageCard src="10-church-prod-pods-running.png" title="church-prod pods running" />
-                    <ImageCard src="11-church-prod-deployments.png" title="Deployments available in church-prod" />
-                    <ImageCard src="12-church-prod-services.png" title="ClusterIP services for backend and frontend workloads" full />
-                  </div>
                 </Section>
 
                 <Section eyebrow="Application Functionality" title="Application Functionality Evidence">
                   <p className="mt-5 text-base leading-8 text-slate-700">
-                    The application was tested through the browser while running in the local Kubernetes cluster. The screenshots show a working parish management UI and service health/target visibility.
+                    The application was tested through the browser while running in the local Kubernetes cluster. Browser checks covered the parish management interface and service health targets.
                   </p>
-                  <div className="mt-6 grid gap-6">
-                    <ImageCard src="13-application-browser-ui.png" title="Church management application running in the browser via local access" full />
-                    <ImageCard src="14-prometheus-targets.png" title="Prometheus target list showing application services being scraped" full />
-                  </div>
                 </Section>
 
                 <Section eyebrow="Monitoring" title="Monitoring with Prometheus and Grafana">
@@ -257,12 +237,6 @@ function LocalKubernetesChurchPage() {
                       "This provides operational visibility similar to a production Kubernetes environment.",
                     ]}
                   />
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                    <ImageCard src="15-grafana-request-rate-latency.png" title="Grafana: HTTP request rate and p95 latency" />
-                    <ImageCard src="16-grafana-instances-memory.png" title="Grafana: application instances and memory RSS" />
-                    <ImageCard src="17-grafana-cpu-rate.png" title="Grafana: process CPU rate" />
-                    <ImageCard src="18-grafana-pod-restarts.png" title="Grafana: pod restart panel" />
-                  </div>
                 </Section>
 
                 <Section eyebrow="Logging" title="Centralized Logging with Fluent Bit and OpenSearch">
@@ -274,9 +248,6 @@ function LocalKubernetesChurchPage() {
                       "This enabled filtering logs for church-prod and individual containers such as document-service.",
                     ]}
                   />
-                  <div className="mt-6 grid gap-6">
-                    <ImageCard src="19-opensearch-discover-logs.png" title="OpenSearch Discover filtered to church-prod and document-service logs" full />
-                  </div>
                   <div className="mt-6 grid gap-6 lg:grid-cols-2">
                     <div className="rounded-2xl border border-violet-100 bg-violet-50 p-5">
                       <h3 className="text-lg font-black text-violet-950">Useful log filters</h3>

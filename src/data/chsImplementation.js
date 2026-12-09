@@ -5,32 +5,32 @@ const webFiles = webSnapshot.replace("/tree/", "/blob/");
 const desktopFiles = `${desktop}/blob/fe4e6c7cf8096c0b574673bc86b8a0f30b67c350`;
 const desktopSnapshot = `${desktop}/tree/fe4e6c7cf8096c0b574673bc86b8a0f30b67c350`;
 
-const screenshot = (file, title, description, layout = "full") => ({
-  title,
-  description: `${description} Captured October 22, 2026 from the documented release using synthetic browser fixtures and intercepted API responses; this is UI evidence, not a live patient record or an independent backend acceptance result.`,
-  src: `/assets/images/projects/chs-offline-desktop-web-fhir/${file}.jpg`,
-  layout,
-  fullSizeLink: true
-});
-
 export const chsImplementation = {
   slug: "chs-offline-desktop-web-fhir",
-  name: "CHS — Offline Desktop, Central Operations and Private FHIR",
-  shortName: "CHS Desktop, Web & FHIR",
+  name: "Community Health Screening (CHS)",
+  shortName: "Community Health Screening (CHS)",
+  headline: "Clinical Informatics Platform for Community-Based Early Hypertension Identification",
   status: "PC pilot deployed / desktop release gate open",
-  category: "Health IT / DevOps Implementation Case Study",
+  category: "Clinical Informatics Case Study",
   timeframe: "Implementation evidence: October 20, 2026 · documented October 22, 2026",
   stack: ["Electron", "React", "TypeScript", "SQLite", "Fastify", "PostgreSQL", "Docker Compose", "Keycloak", "Cloudflare Tunnel", "HAPI FHIR R4", "GitHub Actions"],
   focus: ["Offline capture", "Replay-safe synchronization", "Private infrastructure", "Scoped authorization", "FHIR publication", "Release verification"],
-  summary: "An implemented offline screening desktop and central web pilot: authenticated synchronization, operational PostgreSQL, scoped portal administration, provider sharing, and private FHIR R4 publication. Documents delivered capabilities and automated evidence separately from the unfinished Windows installer and physical two-PC acceptance.",
-  problem: "Field screening needs to continue when connectivity is unavailable, preserve locally authored records across restarts, and later deliver them to a central service without duplicating accepted work. Central reviewers also need controlled identity reconciliation, access administration and a standards-based representation that does not make successful synchronization depend on FHIR availability.",
-  solution: "The desktop captures and queues work in local SQLite. A central API accepts authenticated bounded batches into authoritative PostgreSQL and returns durable per-record outcomes. CHS-web provides scoped operational workflows. A separate worker projects accepted data into a private PostgreSQL-backed HAPI FHIR R4 server. Keycloak handles portal authentication; CHS grants determine authorization. This case study describes the October 20 implementation snapshot, rather than claiming the original doctor/AI roadmap is complete.",
-  objectives: [
-    "Support offline screening and deliberate, recoverable synchronization when connectivity returns.",
-    "Keep operational data, identity authorization and derived FHIR storage in separate services and volumes.",
-    "Make deployment, credential lifecycle, recovery and release gates reviewable through source and test evidence.",
-    "Preserve the earlier [Health Screening planning case study](https://mbimunyui.shop/projects/health-screening-application-planning) as design history; use this implementation record for delivered scope."
+  summary: "I designed and developed an offline-first healthcare platform to help community health workers identify people with elevated blood pressure early. CHS connects community screening, automated referrals, patient identity management, longitudinal records, and HL7 FHIR R4 interoperability.",
+  problem: "In communities such as Babungo, Cameroon, people may first seek care when they feel seriously ill. By then, high blood pressure may have gone undetected for years. I wanted to make early screening practical in places people already visit and give clinicians the screening history behind a referral.",
+  solution: "Community health workers can screen participants at churches, weekly meeting houses, local pharmacies, and market-day screening stations. They can register participants, record readings, and review available history offline. Once records sync, authorized clinicians can review screening history and the findings that prompted a referral.",
+  clinicalWorkflow: [
+    "Each visit adds a screening encounter to the participant’s timeline. The encounter links the readings to their date and site. A referral links back to the encounter and records the reason, urgency, and follow-up status.",
+    "The CHS protocol design calls for a routine referral after readings above 140/90 mmHg at screenings in three consecutive weeks, and an urgent referral after two readings above 180/100 mmHg taken 10 minutes apart. These rules describe the project’s screening design for referral to a clinician. Exact cutoff behavior remains to be verified against the implementation."
   ],
+  participantIdentity: [
+    "On the first accepted sync for a new participant, the central platform assigns a unique CHS Medical ID and returns it to the desktop. The desktop saves the ID with the sync acknowledgement. The same ID can be used to find the participant’s record in both applications.",
+    "Authorized web users can also look up participants by name and recorded date of birth. Potential duplicate records go to identity review. Patient-sharing permissions still govern access to the matching record."
+  ],
+  diagrams: {
+    clinicalWorkflow: ["Find or register participant", "Record blood pressure at a screening encounter", "Assess current and prior readings", "Record the next action and create a referral if indicated", "Track follow-up in the participant timeline"],
+    participantIdentity: ["Save the new participant and pending sync on the desktop", "Send the record to the central API when connected", "Resolve identity and assign a CHS Medical ID for a new participant", "Return the ID in the sync acknowledgement", "Save the ID for desktop and web lookup"],
+    implementation: ["Capture screening data offline in SQLite", "Validate and store accepted records in PostgreSQL", "Make the longitudinal record available to authorized portal users", "Publish mapped resources separately through a worker to private HAPI FHIR R4"]
+  },
   functionalScope: [
     "Desktop: patient registration/search, screening encounters and vitals, Lifestyle/Food/OTC capture, referrals and follow-up, local audit and synchronization workflows. Enrollment displays/copies the installation UUID; each PC has its own server registration and credential.",
     "Desktop central history: merged read-only central history, offline cache and restart recovery. Downloaded history is kept separate from authored clinical data and must not generate new outbox work. See [central-history PR #55](https://github.com/emmauopeople/health-screening-desktop/pull/55).",
@@ -77,9 +77,9 @@ export const chsImplementation = {
     "This public case study contains no login credentials, tunnel tokens, patient records, database dumps or internal policy identifiers. Portal links lead to authenticated services; they are not unrestricted recruiter demos."
   ],
   implementation: [
-    "Desktop engineering evidence: [candidate source snapshot](" + desktopSnapshot + "), [read-only central history PR #55](https://github.com/emmauopeople/health-screening-desktop/pull/55), and [candidate acceptance record](" + desktopFiles + "/docs/operations/pilot-1.0.2.md).",
-    "Web delivery evidence: [deployment/enrollment PR #67](https://github.com/emmauopeople/CHS-web/pull/67), [account administration PR #68](https://github.com/emmauopeople/CHS-web/pull/68), [provider/private FHIR PR #69](https://github.com/emmauopeople/CHS-web/pull/69), and [restricted FHIR viewer PR #70](https://github.com/emmauopeople/CHS-web/pull/70).",
-    "The [web source snapshot](" + webSnapshot + ") pins the implementation described here. Counts below are recorded acceptance results from October 20, 2026; they are not newly executed tests on the documentation date."
+    "SQLite stores encounters and queues pending work. The authenticated sync API validates incoming records and preserves per-record outcomes so retrying an upload can recover the prior acknowledgement without duplicating accepted work.",
+    "PostgreSQL is the operational record for the web portal. A background worker publishes the exchange representation separately, so FHIR unavailability does not interrupt acceptance of screening data.",
+    "The FHIR mapping represents participant identity as Patient, screening visits as Encounter, blood pressure as Observation, and referrals as ServiceRequest and Task. The private R4 server gives CHS a foundation for future exchange with other FHIR systems."
   ],
   deployment: [
     "Generate private deployment configuration and secrets idempotently, configure the three HTTPS hostnames/tunnel routes and keep the token outside Git. Reuse existing volumes rather than recreating application data.",
@@ -116,21 +116,6 @@ export const chsImplementation = {
     "Pilot service isolation supports coexistence, but shared hardware and single-host availability still need deliberate operational ownership."
   ],
   sectionImages: {
-    functionalScope: [
-      screenshot("patient-timeline", "Synthetic patient review and identity assurance", "The central patient viewer shows a fictional patient, canonical identifier and identity-review notice."),
-      screenshot("screening-history", "Synthetic screening history and recorded vitals", "The same fixture demonstrates the screening-history view, recorded vitals and source context.")
-    ],
-    dataFlow: [
-      screenshot("desktop-enrollment", "Web enrollment for another desktop installation", "The CHS-web form associates a sample installation UUID with its central location. Capture occurs before credential generation; no token is visible. This is the web administration screen, not the native desktop application.")
-    ],
-    security: [
-      screenshot("accounts-permissions", "Organization-scoped account administration", "A super-admin workflow selects a sample admin role and organization before account creation. No temporary password or real account credential is shown.")
-    ],
-    fhirInteroperability: [
-      screenshot("fhir-patient", "FHIR-only workspace: synthetic Patient resource", "The implemented viewer displays a synthetic Patient resource with name and birth-date search fields and a mapped resource list."),
-      screenshot("fhir-encounter", "Synthetic Encounter mapping and POST request", "The Encounter example shows its Patient reference, resource-type selection and POST JSON request body without an authorization token."),
-      screenshot("fhir-mobile", "FHIR viewer on a narrow screen", "The same synthetic Encounter and POST example are shown at a mobile viewport width.", "phone")
-    ],
     architecture: [{
       title: "CHS PC pilot architecture",
       description: "Implemented service boundaries at the October 20 snapshot. Arrows show application traffic and publication; they do not represent public database access. OVHcloud is a future hosting move.",

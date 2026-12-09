@@ -9,6 +9,7 @@ const sectionOrder = [
   { key: "solution", title: "Solution", type: "text" },
   { key: "objectives", title: "Objectives", type: "list" },
   { key: "clinicalWorkflow", title: "Clinical Workflow", type: "list", imageTitle: "Clinical Workflow" },
+  { key: "participantIdentity", title: "Patient Identity and Longitudinal Record", type: "list" },
   { key: "functionalScope", title: "Functional Scope", type: "list" },
   { key: "architecture", title: "Architecture", type: "list", imageTitle: "Architecture Diagram" },
   { key: "dataFlow", title: "End-to-End Data Flow", type: "list", imageTitle: "Data Flow Diagram" },
@@ -31,6 +32,14 @@ const sectionOrder = [
   { key: "troubleshooting", title: "Troubleshooting Story", type: "text" },
   { key: "lessons", title: "Lessons Learned", type: "list" },
 ];
+
+const clinicalSectionKeys = [
+  "problem", "solution", "clinicalWorkflow", "participantIdentity", "implementation",
+  "fhirInteroperability", "security", "results", "architecture", "dataFlow",
+  "functionalScope", "dataArchitecture", "deployment", "monitoring",
+  "troubleshooting", "lessons", "immediateNextSteps",
+];
+const clinicalSectionOrder = clinicalSectionKeys.map((key) => sectionOrder.find((section) => section.key === key));
 
 const churchAppUrl = "https://www.gestionparoissiale.org";
 const oneCommunityPublicUrl = "https://servicecam.org";
@@ -171,18 +180,15 @@ function ProjectImage({ image, fallbackTitle, compact = false }) {
       <figcaption className="border-t border-slate-200 bg-white px-5 py-4">
         <p className="text-sm font-black text-slate-900">{image.title || fallbackTitle}</p>
         {image.description && <p className="mt-1 text-sm leading-6 text-slate-600">{image.description}</p>}
-        {image.fullSizeLink && (
-          <a href={`${import.meta.env.BASE_URL}${image.src.replace(/^\//, "")}`} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-bold text-sky-700 underline underline-offset-4">
-            Open full-size screenshot
-          </a>
-        )}
       </figcaption>
     </figure>
   );
 }
 
 function SectionImages({ images, fallbackTitle }) {
-  const imageList = Array.isArray(images) ? images : images ? [images] : [];
+  const imageList = (Array.isArray(images) ? images : images ? [images] : []).filter(
+    (image) => image.src && /diagram|architecture|infrastructure|clinical-workflow|end-to-end-data-flow|fhir-mapping|doctor-ai-workflow|agile-epic-sequence/.test(image.src.split("/").at(-1))
+  );
 
   if (!imageList.length) return null;
 
@@ -284,6 +290,16 @@ function CaseStudySection({ project, section }) {
         </ul>
       )}
 
+      {project.diagrams?.[section.key] && (
+        <ol aria-label={sectionTitle + " diagram"} className="mt-6 grid gap-5 rounded-2xl bg-sky-50 p-4 sm:p-6">
+          {project.diagrams[section.key].map((step, index) => (
+            <li key={step} className="relative flex items-start gap-3 rounded-xl border border-sky-100 bg-white px-4 py-3 text-sm leading-6 text-slate-800 after:absolute after:-bottom-5 after:left-7 after:h-5 after:border-l-2 after:border-sky-400 last:after:hidden">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white" aria-hidden="true">{index + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      )}
       <ArchitectureStack project={project} sectionKey={section.key} />
       <SectionImages images={images} fallbackTitle={section.imageTitle || section.title} />
     </section>
@@ -353,7 +369,7 @@ function ProjectDetailPage() {
   const isOneCommunity = project.slug === "one-community-docker-compose";
   const showChurchAppDemo = isLocalKubernetesChurchAppProject(project);
   const showInProgressNotice = isChurchEksProject(project);
-  const heroTitle = isOneCommunity ? "One Community" : project.name;
+  const heroTitle = isOneCommunity ? "One Community" : (project.headline || project.name);
   const heroSubtitle = isOneCommunity ? "Skill visibility and data platform." : String(project.summary || "").replace(/^In Progress -\s*/, "");
   const heroSubtitleClass = showChurchAppDemo
     ? "mt-4 max-w-4xl text-base font-semibold leading-7 text-sky-800 sm:text-lg"
@@ -389,6 +405,7 @@ function ProjectDetailPage() {
           <Container>
             <article>
               <header className="relative rounded-[2rem] border border-sky-100 bg-gradient-to-r from-sky-50 via-white to-slate-50 p-8 pb-24 shadow-xl shadow-slate-200/70 sm:p-10 sm:pb-24">
+                {project.headline && <p className="mb-3 text-sm font-bold uppercase tracking-wider text-sky-700">{project.name}</p>}
                 <h1 className={heroTitleClass}>{heroTitle}</h1>
                 {showInProgressNotice && (
                   <p className="mt-4 inline-flex rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-black text-sky-800 shadow-sm">
@@ -410,13 +427,14 @@ function ProjectDetailPage() {
                 )}
               </header>
 
-              <ProjectLinksSection showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />
+              {!project.headline && (<ProjectLinksSection showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
 
               <div className="mt-8 grid gap-6">
-                {sectionOrder.map((section) => (
+                {(project.headline ? clinicalSectionOrder : sectionOrder).map((section) => (
                   <CaseStudySection key={section.key} project={project} section={section} />
                 ))}
               </div>
+              {project.headline && (<ProjectLinksSection showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
             </article>
           </Container>
         </main>

@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 
 function ProjectsPage() {
-  return <Navigate to="/projects/local-kubernetes-church-microservices" replace />;
+  return <Navigate to="/projects/chs-offline-desktop-web-fhir" replace />;
 }
 
 export default ProjectsPage;
