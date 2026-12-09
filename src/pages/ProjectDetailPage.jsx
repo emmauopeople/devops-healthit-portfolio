@@ -9,7 +9,7 @@ const sectionOrder = [
   { key: "solution", title: "Solution", type: "text" },
   { key: "objectives", title: "Objectives", type: "list" },
   { key: "clinicalWorkflow", title: "Clinical Workflow", type: "list", imageTitle: "Clinical Workflow" },
-  { key: "participantIdentity", title: "Patient Identity and Longitudinal Record", type: "list" },
+  { key: "participantIdentity", title: "Patient identity and longitudinal record", type: "list" },
   { key: "functionalScope", title: "Functional Scope", type: "list" },
   { key: "architecture", title: "Architecture", type: "list", imageTitle: "Architecture Diagram" },
   { key: "dataFlow", title: "End-to-End Data Flow", type: "list", imageTitle: "Data Flow Diagram" },
@@ -35,7 +35,7 @@ const sectionOrder = [
 
 const clinicalSectionKeys = [
   "clinicalWorkflow", "participantIdentity", "implementation",
-  "fhirInteroperability", "security",
+  "security",
 ];
 const clinicalSectionOrder = clinicalSectionKeys.map((key) => sectionOrder.find((section) => section.key === key));
 
@@ -251,13 +251,13 @@ function ArchitectureStack({ project, sectionKey }) {
 
 function ProblemAndSolution({ project }) {
   return (
-    <section aria-label="Problem and solution" className="grid divide-y divide-slate-200 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/70 md:grid-cols-2 md:divide-x md:divide-y-0">
+    <section aria-label="Clinical problem and proposed solution" className="grid divide-y divide-slate-200 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/70 md:grid-cols-2 md:divide-x md:divide-y-0">
       <div id="problem" className="scroll-mt-28 p-7 sm:p-9">
-        <h2 className="text-2xl font-black text-slate-950">Problem</h2>
+        <h2 className="text-xl font-bold text-slate-950">Clinical problem</h2>
         <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.problem} /></p>
       </div>
       <div id="solution" className="scroll-mt-28 p-7 sm:p-9">
-        <h2 className="text-2xl font-black text-slate-950">Solution</h2>
+        <h2 className="text-xl font-bold text-slate-950">Proposed solution</h2>
         <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.solution} /></p>
       </div>
     </section>
@@ -269,16 +269,24 @@ function CaseStudySection({ project, section }) {
   const images = project.sectionImages?.[section.key];
   const detailTitle = project[`${section.key}DetailsTitle`];
   const detailItems = project[`${section.key}Details`];
-  const sectionTitle = section.key === "architecture" && isAnyChurchKubernetesProject(project) ? "Application Architecture" : section.title;
+  const diagram = project.diagrams?.[section.key];
+  const diagramHeadings = { clinicalWorkflow: "Clinical workflow design", implementation: "Implementation and FHIR exchange" };
+  const sectionTitle = (diagram && diagramHeadings[section.key]) || (section.key === "architecture" && isAnyChurchKubernetesProject(project) ? "Application Architecture" : section.title);
 
   if (!content && !images && !detailItems?.length) return null;
 
   return (
     <section id={section.key} className="scroll-mt-28 rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
       <div className="flex items-center gap-4">
-        <h2 className="text-2xl font-black text-slate-950">{sectionTitle}</h2>
+        <h2 className={project.headline ? "text-xl font-bold text-slate-950" : "text-2xl font-black text-slate-950"}>{sectionTitle}</h2>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
+
+      {diagram && (
+        <figure className="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50" tabIndex={0} aria-label={sectionTitle + " diagram"}>
+          <img src={import.meta.env.BASE_URL + diagram.file} alt={diagram.description} className="w-full min-w-[620px]" />
+        </figure>
+      )}
 
       {section.type === "text" && content && <p className="mt-5 text-base leading-8 text-slate-700"><LinkedText text={normalizeTextForProject(project, content)} /></p>}
       <SectionDetailList title={detailTitle} items={detailItems} />
@@ -303,16 +311,6 @@ function CaseStudySection({ project, section }) {
         </ul>
       )}
 
-      {project.diagrams?.[section.key] && (
-        <ol aria-label={sectionTitle + " diagram"} className="mt-6 grid gap-5 rounded-2xl bg-sky-50 p-4 sm:p-6">
-          {project.diagrams[section.key].map((step, index) => (
-            <li key={step} className="relative flex items-start gap-3 rounded-xl border border-sky-100 bg-white px-4 py-3 text-sm leading-6 text-slate-800 after:absolute after:-bottom-5 after:left-7 after:h-5 after:border-l-2 after:border-sky-400 last:after:hidden">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white" aria-hidden="true">{index + 1}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-      )}
       <ArchitectureStack project={project} sectionKey={section.key} />
       <SectionImages images={images} fallbackTitle={section.imageTitle || section.title} />
     </section>
@@ -386,10 +384,14 @@ function ProjectDetailPage() {
   const heroSubtitle = isOneCommunity ? "Skill visibility and data platform." : String(project.summary || "").replace(/^In Progress -\s*/, "");
   const heroSubtitleClass = showChurchAppDemo
     ? "mt-4 max-w-4xl text-base font-semibold leading-7 text-sky-800 sm:text-lg"
-    : "mt-4 max-w-4xl text-lg font-bold leading-8 text-sky-800 sm:text-xl";
+    : project.headline
+      ? "mt-4 max-w-4xl text-[12pt] leading-7 text-slate-700"
+      : "mt-4 max-w-4xl text-lg font-bold leading-8 text-sky-800 sm:text-xl";
   const heroTitleClass = showChurchAppDemo
     ? "text-xl font-black tracking-tight text-slate-950 sm:text-2xl lg:text-3xl"
-    : "text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-5xl";
+    : project.headline
+      ? "text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+      : "text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-5xl";
   const heroDeployment = isOneCommunity ? "Deployed with Docker Compose." : project.status;
   const liveLink = isOneCommunity ? oneCommunityPublicUrl : null;
   const baseProjectLinks = Object.entries(project.links || {}).map(([label, href]) => {
@@ -416,7 +418,7 @@ function ProjectDetailPage() {
 
         <main className="min-w-0 overflow-y-auto py-10 lg:py-12">
           <Container>
-            <article>
+            <article className={project.headline ? "[&_p]:text-[12pt] [&_li]:text-[12pt] [&_a]:text-[12pt]" : undefined}>
               <header className={`relative rounded-[2rem] border border-sky-100 bg-gradient-to-r from-sky-50 via-white to-slate-50 p-8 shadow-xl shadow-slate-200/70 sm:p-10 ${liveLink ? "pb-24 sm:pb-24" : ""}`}>
                 {project.headline && <p className="mb-3 text-sm font-bold uppercase tracking-wider text-sky-700">{project.name}</p>}
                 <h1 className={heroTitleClass}>{heroTitle}</h1>
