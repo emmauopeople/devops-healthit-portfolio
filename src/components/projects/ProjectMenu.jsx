@@ -4,16 +4,24 @@ import { projects } from "../../data/projects";
 const localKubernetesProject = {
   slug: "local-kubernetes-church-microservices",
   shortName: "Local Kubernetes Church App",
-  category: "Completed DevOps Platform Case Study",
+  category: "Completed DevOps Platform",
   path: "/projects/local-kubernetes-church-microservices",
 };
 
-const featuredSlugs = ["chs-offline-desktop-web-fhir", "health-screening-application-planning"];
+const featuredSlugs = [
+  "chs-offline-desktop-web-fhir",
+  "health-screening-application-planning",
+  "one-community-docker-compose",
+];
 const menuProjects = [
   ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
-  localKubernetesProject,
   ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
+  localKubernetesProject,
 ];
+
+function projectMenuLabel(label) {
+  return label?.replace(/\s+case study\b/gi, "").trim();
+}
 
 function ProjectMenu({ activeSlug }) {
 
@@ -35,9 +43,9 @@ function ProjectMenu({ activeSlug }) {
                     : "border-slate-200 bg-white text-slate-800 hover:border-sky-300 hover:text-sky-700"
                 }`}
               >
-                <span className="block font-sans text-sm font-bold leading-5 tracking-tight">{project.shortName}</span>
+                <span className="block font-sans text-sm font-bold leading-5 tracking-tight">{projectMenuLabel(project.shortName)}</span>
                 <span className={`mt-2 block text-xs font-semibold ${isActive ? "text-sky-100" : "text-slate-500"}`}>
-                  {project.category}
+                  {projectMenuLabel(project.category)}
                 </span>
               </NavLink>
             );
