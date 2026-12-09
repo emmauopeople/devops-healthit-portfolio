@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import Container from "../components/common/Container";
 import ProjectMenu from "../components/projects/ProjectMenu";
 import { getProjectBySlug, projects } from "../data/projects";
@@ -310,6 +310,12 @@ function CaseStudySection({ project, section }) {
             );
           })}
         </ul>
+      )}
+
+      {showWorkflowCards && (
+        <Link to="/projects/health-screening-application-planning" className={`mt-5 inline-block ${linkClass}`}>
+          See detailed design plan
+        </Link>
       )}
 
       <ArchitectureStack project={project} sectionKey={section.key} />
