@@ -270,6 +270,7 @@ function CaseStudySection({ project, section }) {
   const detailTitle = project[`${section.key}DetailsTitle`];
   const detailItems = project[`${section.key}Details`];
   const diagram = project.diagrams?.[section.key];
+  const showWorkflowCards = Boolean(diagram && section.key === "clinicalWorkflow");
   const diagramHeadings = { clinicalWorkflow: "Clinical workflow design", implementation: "Implementation and FHIR exchange" };
   const sectionTitle = (diagram && diagramHeadings[section.key]) || (section.key === "architecture" && isAnyChurchKubernetesProject(project) ? "Application Architecture" : section.title);
 
@@ -292,7 +293,7 @@ function CaseStudySection({ project, section }) {
       <SectionDetailList title={detailTitle} items={detailItems} />
 
       {section.type === "list" && Array.isArray(content) && (
-        <ul className="mt-5 grid gap-3">
+        <ul className={`mt-5 grid gap-3 ${showWorkflowCards ? "md:grid-cols-2" : ""}`}>
           {content.map((item) => {
             const rawItemText = typeof item === "string" ? item : item.text;
             const itemText = normalizeTextForProject(project, rawItemText);
@@ -301,7 +302,7 @@ function CaseStudySection({ project, section }) {
             return (
               <li key={itemText} className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700">
                 <div className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-sky-700" />
+                  {!showWorkflowCards && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-sky-700" />}
                   <span><LinkedText text={itemText} /></span>
                 </div>
                 <SectionImages images={itemImages} fallbackTitle={section.imageTitle || section.title} />

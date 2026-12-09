@@ -8,8 +8,14 @@ const localKubernetesProject = {
   path: "/projects/local-kubernetes-church-microservices",
 };
 
+const featuredSlugs = ["chs-offline-desktop-web-fhir", "health-screening-application-planning"];
+const menuProjects = [
+  ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
+  localKubernetesProject,
+  ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
+];
+
 function ProjectMenu({ activeSlug }) {
-  const menuProjects = [localKubernetesProject, ...projects];
 
   return (
     <aside className="border-b border-slate-200 bg-slate-100 lg:h-full lg:overflow-y-auto lg:border-b-0 lg:border-r">
