@@ -3,7 +3,7 @@ export const chsImplementation = {
   "name": "Community Health Screening (CHS)",
   "shortName": "Community Health Screening (CHS)",
   "headline": "Clinical Informatics Platform for Community-Based Early Hypertension Identification",
-  "category": "Clinical Informatics Case Study",
+  "category": "Clinical Informatics, system design",
   "stack": [
     "Electron",
     "React",
