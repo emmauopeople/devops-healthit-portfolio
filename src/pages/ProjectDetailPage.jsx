@@ -34,7 +34,7 @@ const sectionOrder = [
 ];
 
 const clinicalSectionKeys = [
-  "problem", "solution", "clinicalWorkflow", "participantIdentity", "implementation",
+  "clinicalWorkflow", "participantIdentity", "implementation",
   "fhirInteroperability", "security",
 ];
 const clinicalSectionOrder = clinicalSectionKeys.map((key) => sectionOrder.find((section) => section.key === key));
@@ -249,6 +249,21 @@ function ArchitectureStack({ project, sectionKey }) {
   );
 }
 
+function ProblemAndSolution({ project }) {
+  return (
+    <section aria-label="Problem and solution" className="grid divide-y divide-slate-200 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/70 md:grid-cols-2 md:divide-x md:divide-y-0">
+      <div id="problem" className="scroll-mt-28 p-7 sm:p-9">
+        <h2 className="text-2xl font-black text-slate-950">Problem</h2>
+        <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.problem} /></p>
+      </div>
+      <div id="solution" className="scroll-mt-28 p-7 sm:p-9">
+        <h2 className="text-2xl font-black text-slate-950">Solution</h2>
+        <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.solution} /></p>
+      </div>
+    </section>
+  );
+}
+
 function CaseStudySection({ project, section }) {
   const content = project[section.key];
   const images = project.sectionImages?.[section.key];
@@ -428,6 +443,7 @@ function ProjectDetailPage() {
               {!project.headline && (<ProjectLinksSection showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
 
               <div className="mt-8 grid gap-6">
+                {project.headline && <ProblemAndSolution project={project} />}
                 {(project.headline ? clinicalSectionOrder : sectionOrder).map((section) => (
                   <CaseStudySection key={section.key} project={project} section={section} />
                 ))}
