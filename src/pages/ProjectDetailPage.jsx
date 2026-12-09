@@ -253,11 +253,11 @@ function ProblemAndSolution({ project }) {
   return (
     <section aria-label="Clinical problem and proposed solution" className="grid divide-y divide-slate-200 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/70 md:grid-cols-2 md:divide-x md:divide-y-0">
       <div id="problem" className="scroll-mt-28 p-7 sm:p-9">
-        <h2 className="text-xl font-bold text-slate-950">Clinical problem</h2>
+        <h2 className="font-sans text-xl font-bold tracking-tight text-slate-950">Clinical problem</h2>
         <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.problem} /></p>
       </div>
       <div id="solution" className="scroll-mt-28 p-7 sm:p-9">
-        <h2 className="text-xl font-bold text-slate-950">Proposed solution</h2>
+        <h2 className="font-sans text-xl font-bold tracking-tight text-slate-950">Proposed solution</h2>
         <p className="mt-4 text-base leading-8 text-slate-700"><LinkedText text={project.solution} /></p>
       </div>
     </section>
@@ -279,7 +279,7 @@ function CaseStudySection({ project, section }) {
   return (
     <section id={section.key} className="scroll-mt-28 rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
       <div className="flex items-center gap-4">
-        <h2 className={project.headline ? "text-xl font-bold text-slate-950" : "text-2xl font-black text-slate-950"}>{sectionTitle}</h2>
+        <h2 className={project.headline ? "font-sans text-xl font-bold tracking-tight text-slate-950" : "text-2xl font-black text-slate-950"}>{sectionTitle}</h2>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
@@ -324,12 +324,12 @@ function CaseStudySection({ project, section }) {
   );
 }
 
-function ProjectLinksSection({ showChurchAppDemo, showOneCommunityCredentials, projectLinks }) {
+function ProjectLinksSection({ showChurchAppDemo, showOneCommunityCredentials, projectLinks, clinicalTypography = false }) {
   if (!projectLinks.length) return null;
 
   return (
     <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-50 p-7 shadow-xl shadow-slate-200/70 sm:p-9">
-      <h2 className="text-2xl font-black text-slate-950">Project Links</h2>
+      <h2 className={clinicalTypography ? "font-sans text-xl font-bold tracking-tight text-slate-950" : "text-2xl font-black text-slate-950"}>Project Links</h2>
       {showChurchAppDemo && (
         <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">
           Live software demo for this Local Kubernetes church app project: the Church Management application currently runs on Docker Swarm on OVHcloud and is included here to demonstrate software development skills.
@@ -397,7 +397,7 @@ function ProjectDetailPage() {
   const heroTitleClass = showChurchAppDemo
     ? "text-xl font-black tracking-tight text-slate-950 sm:text-2xl lg:text-3xl"
     : project.headline
-      ? "text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+      ? "font-sans text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
       : "text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-5xl";
   const heroDeployment = isOneCommunity ? "Deployed with Docker Compose." : project.status;
   const liveLink = isOneCommunity ? oneCommunityPublicUrl : null;
@@ -457,7 +457,7 @@ function ProjectDetailPage() {
                   <CaseStudySection key={section.key} project={project} section={section} />
                 ))}
               </div>
-              {project.headline && (<ProjectLinksSection showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
+              {project.headline && (<ProjectLinksSection clinicalTypography showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
             </article>
           </Container>
         </main>

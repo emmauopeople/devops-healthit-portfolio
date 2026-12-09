@@ -20,7 +20,7 @@ function ProjectMenu({ activeSlug }) {
   return (
     <aside className="border-b border-slate-200 bg-slate-100 lg:h-full lg:overflow-y-auto lg:border-b-0 lg:border-r">
       <div className="px-5 py-6 lg:px-6 lg:py-8">
-        <p className="text-xs font-black uppercase tracking-[0.35em] text-sky-700">Projects</p>
+        <p className="font-sans text-xs font-bold uppercase tracking-[0.35em] text-sky-700">Projects</p>
         <nav className="mt-5 grid gap-3">
           {menuProjects.map((project) => {
             const isActive = project.slug === activeSlug;
@@ -35,7 +35,7 @@ function ProjectMenu({ activeSlug }) {
                     : "border-slate-200 bg-white text-slate-800 hover:border-sky-300 hover:text-sky-700"
                 }`}
               >
-                <span className="block text-sm font-black leading-5">{project.shortName}</span>
+                <span className="block font-sans text-sm font-bold leading-5 tracking-tight">{project.shortName}</span>
                 <span className={`mt-2 block text-xs font-semibold ${isActive ? "text-sky-100" : "text-slate-500"}`}>
                   {project.category}
                 </span>
