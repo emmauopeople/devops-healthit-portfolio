@@ -35,9 +35,7 @@ const sectionOrder = [
 
 const clinicalSectionKeys = [
   "problem", "solution", "clinicalWorkflow", "participantIdentity", "implementation",
-  "fhirInteroperability", "security", "results", "architecture", "dataFlow",
-  "functionalScope", "dataArchitecture", "deployment", "monitoring",
-  "troubleshooting", "lessons", "immediateNextSteps",
+  "fhirInteroperability", "security",
 ];
 const clinicalSectionOrder = clinicalSectionKeys.map((key) => sectionOrder.find((section) => section.key === key));
 
@@ -404,7 +402,7 @@ function ProjectDetailPage() {
         <main className="min-w-0 overflow-y-auto py-10 lg:py-12">
           <Container>
             <article>
-              <header className="relative rounded-[2rem] border border-sky-100 bg-gradient-to-r from-sky-50 via-white to-slate-50 p-8 pb-24 shadow-xl shadow-slate-200/70 sm:p-10 sm:pb-24">
+              <header className={`relative rounded-[2rem] border border-sky-100 bg-gradient-to-r from-sky-50 via-white to-slate-50 p-8 shadow-xl shadow-slate-200/70 sm:p-10 ${liveLink ? "pb-24 sm:pb-24" : ""}`}>
                 {project.headline && <p className="mb-3 text-sm font-bold uppercase tracking-wider text-sky-700">{project.name}</p>}
                 <h1 className={heroTitleClass}>{heroTitle}</h1>
                 {showInProgressNotice && (
@@ -413,7 +411,7 @@ function ProjectDetailPage() {
                   </p>
                 )}
                 <p className={heroSubtitleClass}>{heroSubtitle}</p>
-                <p className="mt-3 max-w-4xl text-base font-semibold leading-7 text-slate-700 sm:text-lg">{heroDeployment}</p>
+                {heroDeployment && <p className="mt-3 max-w-4xl text-base font-semibold leading-7 text-slate-700 sm:text-lg">{heroDeployment}</p>}
 
                 {liveLink && (
                   <a
