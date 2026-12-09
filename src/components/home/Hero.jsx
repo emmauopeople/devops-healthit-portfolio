@@ -12,9 +12,9 @@ function Hero() {
             <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-sky-100" aria-hidden="true" />
             <div className="absolute -bottom-12 -right-10 h-36 w-36 rounded-full bg-emerald-100" aria-hidden="true" />
             <img
-              src={`${import.meta.env.BASE_URL}assets/images/profile/mbimunyui-emmanuel-profile.jpg`}
+              src={`${import.meta.env.BASE_URL}assets/images/profile/mbimunyui-emmanuel-profile.jpg?v=20261123`}
               alt="Mbimunyui Emmanuel"
-              className="relative h-[330px] w-full rounded-[1.5rem] object-cover object-top sm:h-[380px] lg:h-[420px]"
+              className="relative h-[330px] w-full rounded-[1.5rem] object-cover object-[35%_top] sm:h-[380px] lg:h-[420px]"
             />
           </div>
         </div>
