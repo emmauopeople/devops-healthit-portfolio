@@ -103,10 +103,10 @@ function FeaturedProjectsSection() {
         <div className="mb-10 max-w-4xl">
           <p className="text-sm font-black uppercase tracking-[0.35em] text-sky-700">Featured Projects</p>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-            Production, Kubernetes, and Health IT proof of work
+            Clinical Informatics and Technology Projects
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-            Recruiter-facing case studies showing software development, deployment, monitoring, and healthcare technology planning across real and production-like systems.
+            Explore my work on community health screening, clinical workflows, and FHIR interoperability, alongside projects in cloud deployment and system reliability.
           </p>
         </div>
 
