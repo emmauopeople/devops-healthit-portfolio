@@ -20,7 +20,7 @@ function Hero() {
         </div>
 
         <div className="min-w-0 text-center lg:text-left">
-          <p className="text-sm font-black uppercase tracking-[0.35em] text-sky-700">DevOps · SRE · Health IT</p>
+          <p className="text-sm font-black uppercase tracking-[0.35em] text-sky-700">Clinical Informatics · Clinical App Analyst · Health IT · DevOps</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
             Mbimunyui Emmanuel, RN, MSIT
           </h1>
