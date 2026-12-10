@@ -1,5 +1,9 @@
 export const skillGroups = [
   {
+    title: "Healthcare IT",
+    skills: ["Clinical Informatics Specialist", "Clinical Data Annotation", "Clinical Application Analysis", "FHIR", "HL7 Concepts", "EHR Integration", "Patient Data Exchange", "Clinical Data Workflows"],
+  },
+  {
     title: "Infrastructure Engineering",
     skills: ["Linux", "Docker", "Docker Compose", "NGINX", "HTTPS", "VPS Deployment"],
   },
@@ -18,9 +22,5 @@ export const skillGroups = [
   {
     title: "Backend Systems",
     skills: ["Node.js", "Express.js", "PostgreSQL", "REST APIs", "Authentication", "API Testing"],
-  },
-  {
-    title: "Healthcare Interoperability",
-    skills: ["FHIR", "HL7 Concepts", "EHR Integration", "Patient Data Exchange", "Clinical Data Workflows"],
   },
 ];

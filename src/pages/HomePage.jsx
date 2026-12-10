@@ -172,6 +172,16 @@ function HomePage() {
 
       <SkillsSummary />
 
+      <section id="certifications" aria-labelledby="certifications-heading" className="pb-12">
+        <Container>
+          <h2 id="certifications-heading" className="text-2xl text-slate-950">Certifications</h2>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            <li className="rounded-xl border border-slate-200 bg-white px-4 py-2">RN</li>
+            <li className="rounded-xl border border-slate-200 bg-white px-4 py-2">CAHIMS</li>
+          </ul>
+        </Container>
+      </section>
+
       <section className="pb-20">
         <Container>
           <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
