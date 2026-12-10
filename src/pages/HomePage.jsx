@@ -65,29 +65,29 @@ const quickLinks = [
 
 function FeaturedProjectCard({ project }) {
   return (
-    <article className="group flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/70 transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-sky-100 sm:p-7">
+    <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/70 transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-sky-100 sm:p-5">
       <div>
-        <span className="inline-flex rounded-full bg-sky-50 px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-sky-700">
+        <span className="inline-flex rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.2em] text-sky-700">
           {project.status}
         </span>
-        <h3 className="mt-5 text-2xl font-black leading-tight text-slate-950">{project.title}</h3>
-        <p className="mt-4 text-sm leading-7 text-slate-600">{project.summary}</p>
+        <h3 className="mt-3 text-lg font-black leading-tight text-slate-950">{project.title}</h3>
+        <p className="mt-2 text-xs leading-5 text-slate-600">{project.summary}</p>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
-          <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+          <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="mt-auto flex flex-wrap gap-3 pt-7">
-        <Link to={project.route} className="rounded-xl bg-sky-700 px-4 py-2 text-sm font-black text-white shadow-lg shadow-sky-200 transition hover:bg-sky-800">
+      <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <Link to={project.route} className="rounded-xl bg-sky-700 px-3 py-2 text-xs font-black text-white shadow-lg shadow-sky-200 transition hover:bg-sky-800">
           View Case Study
         </Link>
         {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 transition hover:border-sky-300 hover:text-sky-700">
+          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-black text-slate-700 transition hover:border-sky-300 hover:text-sky-700">
             {project.liveLabel}
           </a>
         )}
@@ -110,7 +110,7 @@ function FeaturedProjectsSection() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featuredProjects.map((project) => (
             <FeaturedProjectCard key={project.title} project={project} />
           ))}
