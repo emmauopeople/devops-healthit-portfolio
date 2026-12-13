@@ -10,12 +10,14 @@ export const profile = {
   about:
     "I am a technology professional with a healthcare background and strong interest in building systems that are reliable, secure, and useful in real clinical environments. My portfolio connects production DevOps and site reliability work with Health IT goals such as EHR integration, FHIR interoperability, patient-data workflows, monitoring, and scalable cloud infrastructure.",
   targetRoles: [
+    "Clinical Informatics Specialist",
+    "Clinical Application Analyst",
+    "Health IT Specialist",
     "DevOps Engineer",
     "Site Reliability Engineer",
     "Cloud Engineer",
     "Linux System Administrator",
     "Kubernetes Administrator",
-    "Health IT Specialist",
     "FHIR Interoperability Specialist",
     "EHR Integration Specialist",
   ],
