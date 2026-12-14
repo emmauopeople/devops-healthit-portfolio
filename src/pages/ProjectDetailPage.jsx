@@ -426,11 +426,17 @@ const webScreenshots = [
   }
 ];
 
-function ChsWalkthrough({ id, title, introduction, screenshots }) {
+function ChsWalkthrough({ id, title, introduction, screenshots, video }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
       <h2 id={`${id}-heading`} className="text-xl text-slate-950">{title}</h2>
       <p className="mt-2 text-sm text-slate-600">{introduction}</p>
+      {video && (
+        <video controls playsInline preload="metadata" className="mt-6 w-full rounded-2xl bg-slate-950" aria-label="CHS desktop application video walkthrough">
+          <source src={import.meta.env.BASE_URL + video} type="video/mp4" />
+          <a href={import.meta.env.BASE_URL + video}>Download the CHS desktop walkthrough</a>
+        </video>
+      )}
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         {screenshots.map(({ file, title, description }) => {
           const src = import.meta.env.BASE_URL + file;
@@ -549,6 +555,7 @@ function ProjectDetailPage() {
                       title="CHS Desktop Walkthrough"
                       introduction="Screenshots from the desktop application using synthetic data."
                       screenshots={desktopScreenshots}
+                      video="assets/images/projects/chs-offline-desktop-web-fhir/chs-desktop-walkthrough.mp4"
                     />
                     <ChsWalkthrough
                       id="web-walkthrough"
