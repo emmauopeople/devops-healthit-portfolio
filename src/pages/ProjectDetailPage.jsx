@@ -398,13 +398,41 @@ const desktopScreenshots = [
   }
 ];
 
-function ChsDesktopWalkthrough() {
+const webScreenshots = [
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/web-patient-viewer.png",
+    "title": "Clinical Operations Patient Viewer",
+    "description": "Staff can search accepted, deduplicated participant records and review screening history. The viewer records the reason for access in the audit log."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/web-provider-lookup.png",
+    "title": "Provider participant lookup",
+    "description": "During a visit, authorized clinicians can find a participant by CHS Medical ID or by full name and date of birth. The portal audits each lookup and record access."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/web-clinical-history.png",
+    "title": "Clinical history and vital trends",
+    "description": "Clinicians can choose a date range and review completed screenings, average blood pressure, referrals, and reported medications, alongside vital trends and individual readings."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/web-fhir-patient.png",
+    "title": "FHIR R4 Patient preview",
+    "description": "The viewer reads published JSON from the private FHIR server. The Patient resource shows how CHS maps participant identity, including the CHS Medical ID."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/web-fhir-observation.png",
+    "title": "FHIR R4 blood pressure Observation",
+    "description": "The blood pressure panel shows its LOINC code and references to the Patient and Encounter, so staff can inspect how the screening result was published."
+  }
+];
+
+function ChsWalkthrough({ id, title, introduction, screenshots }) {
   return (
-    <section id="desktop-walkthrough" aria-labelledby="desktop-walkthrough-heading" className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
-      <h2 id="desktop-walkthrough-heading" className="text-xl text-slate-950">CHS Desktop Walkthrough</h2>
-      <p className="mt-2 text-sm text-slate-600">Screenshots from the desktop application using synthetic data.</p>
+    <section id={id} aria-labelledby={`${id}-heading`} className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
+      <h2 id={`${id}-heading`} className="text-xl text-slate-950">{title}</h2>
+      <p className="mt-2 text-sm text-slate-600">{introduction}</p>
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        {desktopScreenshots.map(({ file, title, description }) => {
+        {screenshots.map(({ file, title, description }) => {
           const src = import.meta.env.BASE_URL + file;
           return (
             <figure key={file} className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
@@ -514,7 +542,22 @@ function ProjectDetailPage() {
                 {(project.headline ? clinicalSectionOrder : sectionOrder).map((section) => (
                   <CaseStudySection key={section.key} project={project} section={section} />
                 ))}
-                {project.slug === "chs-offline-desktop-web-fhir" && <ChsDesktopWalkthrough />}
+                {project.slug === "chs-offline-desktop-web-fhir" && (
+                  <>
+                    <ChsWalkthrough
+                      id="desktop-walkthrough"
+                      title="CHS Desktop Walkthrough"
+                      introduction="Screenshots from the desktop application using synthetic data."
+                      screenshots={desktopScreenshots}
+                    />
+                    <ChsWalkthrough
+                      id="web-walkthrough"
+                      title="CHS Web Walkthrough"
+                      introduction="CHS-web receives screening records from enrolled desktops, assigns a CHS Medical ID to each newly accepted participant record, and returns the ID to the desktop. Clinical Operations manages desktop enrollments, clinician and facility registration, and provider access. The screenshots below use synthetic data."
+                      screenshots={webScreenshots}
+                    />
+                  </>
+                )}
               </div>
               {project.headline && (<ProjectLinksSection clinicalTypography showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
             </article>
