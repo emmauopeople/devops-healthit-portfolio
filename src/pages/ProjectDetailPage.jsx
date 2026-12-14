@@ -365,6 +365,64 @@ function ProjectLinksSection({ showChurchAppDemo, showOneCommunityCredentials, p
   );
 }
 
+const desktopScreenshots = [
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-dashboard.png",
+    "title": "Dashboard",
+    "description": "After sign-in, staff see screening activity for their location, including completed and draft encounters and open referrals. Quick actions lead to participant search, screening, referrals, encounter management, and reports."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-registration.png",
+    "title": "Participant registration before sync",
+    "description": "Staff register participants and manage demographic information here. A newly registered participant has a local patient code while the CHS Medical ID is pending. Participant search is available wherever a workflow needs a participant record."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-medical-id.png",
+    "title": "Participant record after sync",
+    "description": "The same participant record now shows its centrally assigned CHS Medical ID alongside the original local patient code."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-guided-screening.png",
+    "title": "Step-by-step screening",
+    "description": "The guided layout takes staff through vitals, lifestyle, food, over-the-counter medication, and review. Recent blood pressure readings and referral status remain visible during the encounter."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-flowsheet.png",
+    "title": "Screening flowsheet",
+    "description": "The flowsheet displays the same encounter in a table. Staff can switch between the flowsheet and the guided layout while recording a screening."
+  },
+  {
+    "file": "assets/images/projects/chs-offline-desktop-web-fhir/desktop-sync-center.png",
+    "title": "Administration and Sync Center",
+    "description": "Administration covers users, screening locations, protocols, backup and restore, and audit. The Sync Center helps enroll a desktop installation with CHS-web and shows pending changes and the last completed batch."
+  }
+];
+
+function ChsDesktopWalkthrough() {
+  return (
+    <section id="desktop-walkthrough" aria-labelledby="desktop-walkthrough-heading" className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/70 sm:p-9">
+      <h2 id="desktop-walkthrough-heading" className="text-xl text-slate-950">CHS Desktop Walkthrough</h2>
+      <p className="mt-2 text-sm text-slate-600">Screenshots from the desktop application using synthetic data.</p>
+      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+        {desktopScreenshots.map(({ file, title, description }) => {
+          const src = import.meta.env.BASE_URL + file;
+          return (
+            <figure key={file} className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+              <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size screenshot: ${title}`} className="block">
+                <img src={src} alt={title} loading="lazy" decoding="async" className="aspect-video w-full border-b border-slate-200 bg-slate-100 object-contain" />
+              </a>
+              <figcaption className="p-4">
+                <h3 className="text-base text-slate-950">{title}</h3>
+                <p className="mt-2 leading-6 text-slate-700">{description}</p>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function ProjectDetailPage() {
   const { slug } = useParams();
   const activeSlug = slug || projects[0]?.slug;
@@ -456,6 +514,7 @@ function ProjectDetailPage() {
                 {(project.headline ? clinicalSectionOrder : sectionOrder).map((section) => (
                   <CaseStudySection key={section.key} project={project} section={section} />
                 ))}
+                {project.slug === "chs-offline-desktop-web-fhir" && <ChsDesktopWalkthrough />}
               </div>
               {project.headline && (<ProjectLinksSection clinicalTypography showChurchAppDemo={showChurchAppDemo} showOneCommunityCredentials={isOneCommunity} projectLinks={projectLinks} />)}
             </article>
